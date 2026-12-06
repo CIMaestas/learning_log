@@ -138,3 +138,12 @@ MAILERS = {
 LOGIN_REDIRECT_URL = 'learning_logs:index'
 LOGOUT_REDIRECT_URL = 'learning_logs:index'
 LOGIN_URL = 'accounts:login'
+
+# Production settings
+import os
+
+if os.environ.get('DJANGO_ENV') == 'production':
+    DEBUG = False
+    SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', SECRET_KEY)
+    ALLOWED_HOSTS = ['cimaestas.pythonanywhere.com']
+    STATIC_ROOT = BASE_DIR / 'staticfiles'
